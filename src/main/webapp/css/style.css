@@ -1,0 +1,275 @@
+/* ==========================
+   RESET
+========================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+      linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.7)),
+      url("/images/bank-bg.jpg") center/cover no-repeat;
+    color:#fff;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+}
+
+.navbar a{
+    text-decoration:none;
+    color:white;
+    background:#ff4d4d;
+    padding:8px 16px;
+    border-radius:6px;
+}
+
+.navbar a:hover{
+    background:#e60000;
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* LOGIN / REGISTER CENTER */
+.auth-container{
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ==========================
+   CARD
+========================== */
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,.5);
+}
+
+/* auth card width only */
+.auth-card{
+    width:380px;
+}
+
+/* ==========================
+   DASHBOARD GRID
+========================== */
+.grid{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+/* ==========================
+   BALANCE
+========================== */
+.balance{
+    font-size:30px;
+    font-weight:bold;
+    color:#00ffd0;
+}
+
+/* ==========================
+   FORM
+========================== */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+input{
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+}
+
+input:focus{
+    outline:none;
+    box-shadow:0 0 6px #00ffd0;
+}
+
+/* ==========================
+   BUTTON
+========================== */
+button{
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+/* ==========================
+   TABLE
+========================== */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th,td{
+    padding:14px;
+    text-align:center;
+}
+
+th{
+    background:rgba(0,0,0,.7);
+}
+
+tr:nth-child(even){
+    background:rgba(255,255,255,0.08);
+}
+
+tr:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+/* ==========================
+   LINKS
+========================== */
+a{
+    color:#00e6ff;
+}
+
+/* ==========================
+   TOAST
+========================== */
+
+.toast{
+    position:fixed;
+    top:25px;
+    right:25px;
+    padding:16px 22px;
+    border-radius:10px;
+    font-weight:600;
+    color:#fff;
+
+    /* IMPORTANT FIXES */
+    background:#111;              /* solid background */
+    backdrop-filter:none;         /* remove blur */
+    opacity:1;
+    z-index:999999;               /* above everything */
+
+    box-shadow:0 6px 20px rgba(0,0,0,0.6);
+
+    animation:toastIn .4s ease,
+               toastOut .4s ease 3.5s forwards;
+}
+
+.success{
+    background:#22c55e;
+}
+
+.error{
+    background:#ef4444;
+}
+
+@keyframes toastIn{
+    from{
+        transform:translateX(120%);
+        opacity:0;
+    }
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+
+@keyframes toastOut{
+    to{
+        transform:translateX(120%);
+        opacity:0;
+    }
+}
+/* ==========================
+   RESPONSIVE
+========================== */
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .container{
+        margin:20px auto;
+    }
+
+    .balance{
+        font-size:24px;
+    }
+
+    table{
+        font-size:13px;
+    }
+}
+/* ==========================
+   CENTER LINKS / ACTIONS
+========================== */
+
+.center-link{
+    text-align:center;
+    margin-top:15px;
+}
+
+.center-link a{
+    display:inline-block;
+    padding:10px 18px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:#fff;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.center-link a:hover{
+    transform:scale(1.05);
+    box-shadow:0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* ==========================
+   TRANSACTION PAGE CENTER
+========================== */
+
+.table-wrapper{
+    display:flex;
+    justify-content:center;
+}
+
+.table-wrapper .card{
+    width:100%;
+    max-width:1000px;
+}
